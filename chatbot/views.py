@@ -7,7 +7,7 @@ from django.shortcuts import render
 
 HF_API_URL = "https://router.huggingface.co/v1/chat/completions"
 HF_HEADERS = {
-    "Authorization": f"Bearer {settings.HF_API_KEY}",
+    "Authorization": f"Bearer {settings.HUGGINGFACE_API_KEY}",
     "Content-Type": "application/json"
 }
 
