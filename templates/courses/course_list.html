@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}All Courses{% endblock %}
+{% block content %}
+
+<div class="container mx-auto px-6 mt-14 mb-20 animate-fadeIn">
+
+    <h2 class="text-4xl font-bold text-purple-700 text-center">
+        Explore Our Courses 📚
+    </h2>
+    <p class="text-gray-600 text-center mt-2">
+        Learn anything with our high-quality, AI-enhanced course library.
+    </p>
+
+    <!-- COURSE GRID -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-12">
+
+        {% for course in courses %}
+        <div class="bg-white rounded-2xl shadow-lg border p-5 
+                    hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 
+                    animate-slideUp">
+
+            <!-- Thumbnail -->
+            {% if course.thumbnail %}
+                <img src="{{ course.thumbnail.url }}"
+                     class="w-full h-44 object-cover rounded-xl shadow-sm">
+            {% else %}
+                <div class="w-full h-44 rounded-xl bg-purple-100 
+                            flex items-center justify-center text-purple-400 font-semibold">
+                    No Image
+                </div>
+            {% endif %}
+
+            <!-- Title -->
+            <h3 class="text-lg font-semibold text-gray-900 mt-4">
+                {{ course.title }}
+            </h3>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm mt-2">
+                {{ course.description|truncatechars:90 }}
+            </p>
+
+            <!-- Button -->
+            <div class="mt-5">
+                <a href="/courses/{{ course.id }}/"
+                   class="w-full block text-center px-4 py-2 bg-purple-600 
+                          text-white rounded-lg font-medium 
+                          hover:bg-purple-700 hover:scale-[1.05] transition-all duration-300">
+                    View Course →
+                </a>
+            </div>
+
+        </div>
+        {% empty %}
+        <p class="text-gray-500 text-center col-span-4 text-lg">No courses available.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- Animations -->
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(25px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fadeIn {
+    animation: fadeIn .7s ease-out;
+}
+
+.animate-slideUp {
+    animation: slideUp .8s ease-out;
+}
+</style>
+
+{% endblock %}

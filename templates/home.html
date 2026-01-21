@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}LearnAI - Transform Your Future{% endblock %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="bg-gradient-to-r from-[#eef7ff] to-[#fff5ef] py-24">
+    <div class="container mx-auto px-8 text-center">
+
+        <!-- TOP BADGE -->
+        <span class="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-black-700 rounded-full font-semibold text-sm shadow-sm">
+            ⚡ AI-Powered E-Learning Platform
+        </span>
+
+        <!-- MAIN TITLE -->
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-800 mt-6 leading-tight">
+            Transform Your Future with  
+            <span class="text-purple-600">AI-Enhanced</span> Learning
+        </h1>
+
+        <!-- SUBTITLE -->
+        <p class="text-gray-600 mt-6 max-w-3xl mx-auto text-lg">
+            Master new skills with personalized AI tutoring, expert-led courses, and
+            interactive quizzes. Start your learning journey today.
+        </p>
+
+        <!-- EXPLORE BUTTON (MATCHES IMAGE 2) -->
+        <div class="mt-10">
+            <a href="/courses/"
+               class="px-10 py-4 bg-purple-600 hover:bg-purple-700 text-white text-lg font-semibold rounded-xl shadow-md inline-flex items-center gap-2">
+                Explore Courses →
+            </a>
+        </div>
+
+        <!-- STATS (500+, 50K+, 98%) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-16 max-w-4xl mx-auto">
+
+            <div>
+                <p class="text-4xl font-bold text-gray-900">500+</p>
+                <p class="text-gray-600 mt-1">Courses</p>
+            </div>
+
+            <div>
+                <p class="text-4xl font-bold text-gray-900">50K+</p>
+                <p class="text-gray-600 mt-1">Students</p>
+            </div>
+
+            <div>
+                <p class="text-4xl font-bold text-gray-900">98%</p>
+                <p class="text-gray-600 mt-1">Success Rate</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

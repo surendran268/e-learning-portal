@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Access Restricted{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-6 mt-24 mb-20 flex justify-center animate-fadeIn">
+
+    <div class="bg-white shadow-2xl border rounded-3xl p-10 max-w-xl text-center animate-slideUp">
+
+        <!-- Lock Icon -->
+        <div class="text-6xl text-purple-600 animate-pop">🔒</div>
+
+        <!-- Message -->
+        <h2 class="text-3xl font-extrabold text-red-600 mt-4">
+            Access Locked
+        </h2>
+
+        <p class="text-gray-700 text-lg mt-3 leading-relaxed">
+            {{ message }}
+        </p>
+
+        <!-- Back Button -->
+        <a href="/courses/{{ quiz.course.id }}/"
+           class="mt-8 inline-block px-8 py-3 bg-purple-600 text-white rounded-xl font-semibold
+                  hover:bg-purple-700 hover:scale-[1.05] transition-all duration-300 shadow-lg">
+            ⬅ Go Back to Course
+        </a>
+    </div>
+
+</div>
+
+<!-- Animations -->
+<style>
+@keyframes fadeIn { from { opacity: 0;} to { opacity:1;} }
+@keyframes slideUp { from { transform:translateY(25px); opacity:0; } 
+                     to { transform:translateY(0); opacity:1;} }
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; }
+                 100% { transform: scale(1); opacity: 1; } }
+
+.animate-fadeIn { animation: fadeIn .7s ease-out; }
+.animate-slideUp { animation: slideUp .8s ease-out; }
+.animate-pop { animation: pop .5s ease-out; }
+</style>
+
+{% endblock %}

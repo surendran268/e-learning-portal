@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+
+<div class="container mx-auto px-6 mt-14 mb-20 animate-fadeIn">
+
+    <!-- COURSE THUMBNAIL -->
+    {% if course.thumbnail %}
+        <img src="{{ course.thumbnail.url }}"
+             class="rounded-2xl w-full h-80 object-cover shadow-xl animate-slideUp">
+    {% endif %}
+
+    <!-- TITLE -->
+    <h2 class="text-4xl font-extrabold mt-6 text-purple-700 animate-slideUp">
+        {{ course.title }}
+    </h2>
+
+    <!-- DESCRIPTION -->
+    <p class="text-gray-700 text-lg leading-relaxed mt-4 max-w-3xl animate-slideUp">
+        {{ course.description }}
+    </p>
+
+    <!-- ENROLL BUTTON -->
+    <div class="mt-8 animate-slideUp">
+        {% if user.is_authenticated %}
+            {% if is_enrolled %}
+                <a href="/courses/{{ course.id }}/start/"
+                   class="inline-flex items-center gap-2 px-8 py-3 bg-purple-600 
+                          text-white rounded-xl shadow-lg font-semibold
+                          transition-all duration-300 hover:bg-purple-700 hover:scale-[1.05]">
+                    ▶ Start Learning
+                </a>
+            {% else %}
+                <form method="POST" action="/courses/{{ course.id }}/enroll/">
+                    {% csrf_token %}
+                    <button
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-purple-600
+                               text-white rounded-xl shadow-lg font-semibold
+                               transition-all duration-300 hover:bg-purple-700 hover:scale-[1.05]">
+                        ➕ Enroll Now
+                    </button>
+                </form>
+            {% endif %}
+        {% else %}
+            <a href="/login/"
+               class="inline-flex items-center gap-2 px-8 py-3 bg-purple-600 text-white
+                      rounded-xl shadow-lg font-semibold transition-all duration-300
+                      hover:bg-purple-700 hover:scale-[1.05]">
+                Login to Enroll
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- MATERIALS SECTION -->
+    <h3 class="text-3xl font-bold text-gray-900 mt-14 animate-slideUp">
+        Course Materials
+    </h3>
+
+    <div class="mt-6 space-y-4">
+        {% for material in course.materials.all %}
+            <a href="{{ material.file.url }}"
+               class="block bg-purple-50 p-5 rounded-xl border shadow-sm
+                      text-purple-800 font-medium transition-all duration-300
+                      hover:bg-purple-100 hover:scale-[1.02] animate-slideUp">
+                📘 {{ material.title }}
+            </a>
+        {% empty %}
+            <p class="text-gray-500 animate-slideUp">No materials uploaded yet.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- ANIMATIONS -->
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(25px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fadeIn {
+    animation: fadeIn .7s ease-out;
+}
+
+.animate-slideUp {
+    animation: slideUp .8s ease-out;
+}
+</style>
+
+{% endblock %}

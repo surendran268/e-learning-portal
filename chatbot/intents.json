@@ -1,0 +1,29 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hello", "hi", "hey", "good morning", "good evening"],
+      "responses": ["Hello! How can I help you today?", "Hi! What can I do for you?"]
+    },
+    {
+      "tag": "courses",
+      "patterns": ["available courses", "list courses", "what courses"],
+      "responses": ["You can view all available courses under the Courses section."]
+    },
+    {
+      "tag": "quiz_help",
+      "patterns": ["quiz help", "how to take quiz", "quiz instructions"],
+      "responses": ["To take a quiz, select a course and click on the Quiz section."]
+    },
+    {
+      "tag": "material",
+      "patterns": ["download pdf", "where are materials", "course material"],
+      "responses": ["Course materials like videos and PDFs are available on each course page."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "thank you", "thanks"],
+      "responses": ["You're welcome!", "Glad I could assist you!"]
+    }
+  ]
+}

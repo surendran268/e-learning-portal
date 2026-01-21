@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Certificate | LearnAI{% endblock %}
+{% block content %}
+
+<div class="container mx-auto px-6 py-20 flex justify-center">
+
+    <div class="bg-white shadow-2xl rounded-3xl border-4 border-teal-600 p-10 w-full max-w-4xl">
+
+        <!-- Header -->
+        <h2 class="text-center text-4xl font-bold text-gray-800 tracking-wide">
+            Certificate of Completion
+        </h2>
+
+        <p class="text-center text-gray-600 mt-2 text-lg">
+            This certificate is proudly presented to
+        </p>
+
+        <!-- Student Name -->
+        <h3 class="text-center text-3xl font-bold text-teal-600 mt-6">
+            {{ student.username }}
+        </h3>
+
+        <!-- Divider -->
+        <div class="flex justify-center my-6">
+            <div class="w-40 border-b-2 border-gray-300"></div>
+        </div>
+
+        <!-- Course Info -->
+        <p class="text-center text-gray-700 text-lg">
+            For successfully completing the course
+        </p>
+
+        <h3 class="text-center text-2xl font-bold text-gray-800 mt-3">
+            {{ course.title }}
+        </h3>
+
+        <p class="text-center text-gray-600 mt-2">
+            With dedication, hard work, and consistent progress.
+        </p>
+
+        <!-- Completion Date -->
+        <p class="text-center text-gray-700 text-lg mt-8">
+            Date of Completion: 
+            <span class="font-semibold text-gray-800">{{ completed_date }}</span>
+        </p>
+
+        <!-- Signature Section -->
+        <div class="mt-16 grid grid-cols-3 items-center">
+
+            <div></div>
+
+            <!-- Seal -->
+            <div class="flex justify-center">
+                <div class="w-28 h-28 rounded-full border-4 border-teal-600 flex items-center justify-center text-teal-700 font-bold text-xl">
+                    ✔️ Seal
+                </div>
+            </div>
+
+            <!-- Signature -->
+            <div class="text-center">
+                <div class="w-full h-10 border-b-2 border-gray-400 mb-2"></div>
+                <p class="text-gray-700 font-medium">Instructor Signature</p>
+            </div>
+
+        </div>
+
+        <!-- Download Button -->
+        <div class="mt-12 flex justify-center">
+            <a href="/certificate/{{ course.id }}/download/"
+               class="px-8 py-3 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-700 transition shadow-lg">
+                Download Certificate (PDF)
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

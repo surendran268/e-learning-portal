@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-6 mt-20 mb-20 animate-fadeIn">
+
+    <div class="bg-white shadow-2xl rounded-3xl p-10 border text-center animate-slideUp">
+
+        {% if percentage >= 50 %}
+            <!-- SUCCESS -->
+            <h2 class="text-4xl font-extrabold text-green-600 animate-slideUp">
+                🎉 Congratulations!
+            </h2>
+            <p class="text-gray-700 mt-2 text-lg">
+                You passed the quiz.
+            </p>
+
+            <div class="text-6xl font-extrabold text-purple-700 mt-5 animate-bounceSlow">
+                {{ percentage|floatformat:0 }}%
+            </div>
+
+            <!-- AI MESSAGE -->
+            <p class="text-gray-600 mt-4 italic">
+                🤖 {{ ai_message }}
+            </p>
+
+            <!-- CERTIFICATE -->
+            <a href="/courses/{{ quiz.course.id }}/certificate/"
+               class="mt-8 inline-block bg-purple-600 text-white px-8 py-3 rounded-xl 
+                      hover:bg-purple-700 hover:scale-[1.05] transition-all duration-300 shadow-lg">
+                🎓 Download Certificate
+            </a>
+
+        {% else %}
+            <!-- FAILED -->
+            <h2 class="text-4xl font-extrabold text-red-600 animate-slideUp">
+                ❌ Try Again!
+            </h2>
+            <p class="text-gray-700 mt-2 text-lg">You did not pass the quiz.</p>
+
+            <div class="text-6xl font-extrabold text-purple-700 mt-5 animate-bounceSlow">
+                {{ percentage|floatformat:0 }}%
+            </div>
+
+            <!-- AI MESSAGE -->
+            <p class="text-gray-600 mt-4 italic">
+                🤖 {{ ai_message }}
+            </p>
+
+            <a href="/quizzes/take/{{ quiz.id }}/"
+               class="mt-8 inline-block bg-purple-600 text-white px-8 py-3 rounded-xl
+                      hover:bg-purple-700 hover:scale-[1.05] transition-all duration-300 shadow-lg">
+                🔄 Retry Quiz
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- Animations -->
+<style>
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; }
+                     to { transform: translateY(0); opacity: 1; } }
+@keyframes bounceSlow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+.animate-fadeIn { animation: fadeIn .8s ease-out; }
+.animate-slideUp { animation: slideUp .8s ease-out; }
+.animate-bounceSlow { animation: bounceSlow 2s infinite; }
+</style>
+
+{% endblock %}

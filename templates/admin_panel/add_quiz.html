@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Add Quiz{% endblock %}
+{% block content %}
+
+<div class="container mx-auto px-8 mt-20 mb-20 animate-fadeIn">
+
+    <h2 class="text-4xl font-extrabold text-purple-700 mb-6 animate-slideUp">
+        📝 Add New Quiz
+    </h2>
+
+    <div class="bg-white rounded-2xl p-8 shadow-2xl border animate-slideUp animation-delay-100">
+
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Course -->
+            <div class="animate-slideUp animation-delay-150">
+                <label class="font-semibold text-gray-700">Course</label>
+                <select name="course"
+                        class="mt-2 w-full px-4 py-3 border rounded-xl bg-gray-50
+                               focus:ring-2 focus:ring-purple-500 transition">
+                    {% for course in courses %}
+                    <option value="{{ course.id }}">{{ course.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Quiz Title -->
+            <div class="animate-slideUp animation-delay-200">
+                <label class="font-semibold text-gray-700">Quiz Title</label>
+                <input type="text" name="title"
+                       class="mt-2 w-full px-4 py-3 border rounded-xl
+                              focus:ring-2 focus:ring-purple-500 transition">
+            </div>
+
+            <!-- Description -->
+            <div class="animate-slideUp animation-delay-250">
+                <label class="font-semibold text-gray-700">Description</label>
+                <textarea name="description" rows="3"
+                          class="mt-2 w-full px-4 py-3 border rounded-xl
+                                 focus:ring-2 focus:ring-purple-500 transition"></textarea>
+            </div>
+
+            <!-- Marks -->
+            <div class="animate-slideUp animation-delay-300">
+                <label class="font-semibold text-gray-700">Marks</label>
+                <input type="number" name="marks"
+                       class="mt-2 w-full px-4 py-3 border rounded-xl
+                              focus:ring-2 focus:ring-purple-500 transition">
+            </div>
+
+            <!-- Submit -->
+            <button
+                class="w-full bg-purple-600 text-white py-3 rounded-xl font-semibold
+                       hover:bg-purple-700 hover:scale-[1.03] active:scale-[0.97] transition-all
+                       animate-slideUp animation-delay-350">
+                Add Quiz
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Toast Notifications -->
+{% if messages %}
+<div id="toast-container" class="fixed top-6 right-6 z-50 space-y-4">
+    {% for message in messages %}
+    <div class="px-6 py-4 rounded-xl text-white shadow-xl
+                {% if message.tags == 'success' %} bg-green-600 
+                {% else %} bg-red-600 {% endif %}
+                animate-toastSlide">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<!-- Animations -->
+<style>
+@keyframes fadeIn {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastSlide {
+    0% { transform: translateX(150%); opacity: 0 }
+    15% { transform: translateX(0); opacity: 1 }
+    85% { transform: translateX(0); opacity: 1 }
+    100% { transform: translateX(150%); opacity: 0 }
+}
+
+.animate-fadeIn { animation: fadeIn .8s ease-out; }
+.animate-slideUp { animation: slideUp .7s ease-out; }
+.animation-delay-100 { animation-delay: .1s; }
+.animation-delay-150 { animation-delay: .15s; }
+.animation-delay-200 { animation-delay: .2s; }
+.animation-delay-250 { animation-delay: .25s; }
+.animation-delay-300 { animation-delay: .3s; }
+.animation-delay-350 { animation-delay: .35s; }
+
+.animate-toastSlide { animation: toastSlide 4.5s ease-in-out; }
+</style>
+
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+
+<div class="container mx-auto px-6 mt-14 mb-20 animate-fadeIn">
+
+    <!-- Back Button -->
+    <a href="/courses/{{ lesson.course.id }}/start/"
+       class="text-purple-600 font-semibold hover:underline text-lg">
+        ← Back to Course
+    </a>
+
+    <!-- Lesson Title -->
+    <h1 class="text-4xl font-extrabold text-purple-700 mt-4 animate-slideUp">
+        {{ lesson.title }}
+    </h1>
+
+    <!-- Video Player -->
+    {% if lesson.video %}
+    <video controls class="w-full mt-6 rounded-2xl shadow-xl animate-slideUp">
+        <source src="{{ lesson.video.url }}" type="video/mp4">
+        Your browser does not support this video.
+    </video>
+    {% endif %}
+
+    <!-- Lesson Text -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg border mt-8 animate-slideUp leading-relaxed text-gray-800">
+        {{ lesson.content|safe }}
+    </div>
+
+    <!-- Mark Complete Button -->
+    {% if not lesson.is_completed %}
+    <form method="POST" action="/courses/{{ course.id }}/lesson/{{ lesson.id }}/complete/" class="mt-6">
+        {% csrf_token %}
+        <button
+            class="px-6 py-3 bg-purple-600 text-white rounded-xl shadow hover:bg-purple-700 hover:scale-105 transition-all">
+            ✔ Mark Lesson as Completed
+        </button>
+    </form>
+    {% endif %}
+
+    <!-- Navigation Buttons -->
+    <div class="flex justify-between mt-10">
+
+        <!-- Previous Lesson -->
+        {% if previous_lesson %}
+        <a href="/courses/{{ course.id }}/lesson/{{ previous_lesson.id }}/"
+           class="px-6 py-3 bg-gray-200 text-gray-800 rounded-xl
+                  hover:bg-gray-300 hover:scale-105 transition-all duration-300">
+            ← Previous Lesson
+        </a>
+        {% else %}
+        <span></span>
+        {% endif %}
+
+        <!-- Next Lesson -->
+        {% if next_lesson %}
+        <a href="/courses/{{ course.id }}/lesson/{{ next_lesson.id }}/"
+           class="px-6 py-3 bg-purple-600 text-white rounded-xl
+                  hover:bg-purple-700 hover:scale-105 transition-all duration-300">
+            Next Lesson →
+        </a>
+
+        <!-- No more lessons → Go to Quiz -->
+        {% else %}
+        <a href="/quizzes/{{ course.id }}/start/"
+           class="px-6 py-3 bg-green-600 text-white rounded-xl
+                  hover:bg-green-700 hover:scale-105 transition-all duration-300">
+            Complete Course & Take Quiz ✔
+        </a>
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- Animations -->
+<style>
+@keyframes fadeIn { from {opacity:0} to {opacity:1} }
+@keyframes slideUp { from {transform:translateY(25px);opacity:0}
+                     to {transform:translateY(0);opacity:1} }
+.animate-fadeIn { animation: fadeIn .7s ease-out }
+.animate-slideUp { animation: slideUp .7s ease-out }
+</style>
+
+{% endblock %}

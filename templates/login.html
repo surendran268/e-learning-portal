@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Login | LearnAI{% endblock %}
+{% block content %}
+
+<div class="flex justify-center mt-24 mb-16">
+    <div class="bg-white shadow-xl rounded-2xl p-10 w-full max-w-lg">
+
+        <h2 class="text-3xl font-bold text-center text-gray-900">
+            Welcome Back 👋
+        </h2>
+        <p class="text-center text-gray-600 mt-2">Login to continue learning</p>
+
+        <!-- Error Message -->
+        {% if error %}
+            <div class="mt-4 p-4 bg-red-100 text-red-700 rounded-lg text-center font-medium">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="mt-6">
+            {% csrf_token %}
+
+            <!-- Username -->
+            <label class="block font-medium text-gray-700">Username</label>
+            <input type="text" name="username"
+                class="w-full mt-2 px-4 py-3 border rounded-xl focus:ring-2 focus:ring-purple-500"
+                required>
+
+            <!-- Password -->
+            <label class="block mt-4 font-medium text-gray-700">Password</label>
+            <input type="password" name="password"
+                class="w-full mt-2 px-4 py-3 border rounded-xl focus:ring-2 focus:ring-purple-500"
+                required>
+
+            <!-- Submit Button -->
+            <button class="w-full bg-purple-600 text-white py-3 rounded-xl mt-6 font-semibold hover:bg-purple-700">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center text-gray-600 mt-5">
+            Don't have an account?
+            <a href="/register/" class="text-purple-600 font-semibold hover:underline">Register</a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

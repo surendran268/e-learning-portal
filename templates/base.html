@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LearnAI{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- PAGE ANIMATION -->
+    <style>
+        body {
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        body.loaded {
+            opacity: 1;
+        }
+
+        /* Button hover animation */
+        .btn-animated {
+            transition: 0.25s ease;
+        }
+        .btn-animated:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        /* Toast animation */
+        .toast {
+            animation: slideIn 0.6s ease, fadeOut 0.6s ease 3s forwards;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+
+</head>
+
+<body class="bg-white text-gray-900">
+
+<!-- NAVBAR -->
+<header class="w-full bg-white shadow-sm fixed top-0 left-0 z-50 border-b border-gray-200">
+    <nav class="container mx-auto px-8 py-4 flex items-center justify-between">
+
+        <!-- LOGO -->
+        <a href="/" class="flex items-center gap-3">
+            <div class="bg-purple-600 p-2 rounded-xl">
+                <span class="text-white text-2xl">🎓</span>
+            </div>
+            <span class="text-2xl font-bold text-purple-700">LearnAI</span>
+        </a>
+
+        <!-- CENTER MENU -->
+        <ul class="hidden md:flex items-center gap-10 text-lg font-medium">
+
+            <!-- HOME -->
+            <li>
+                <a href="/"
+                   class="flex items-center gap-2 px-4 py-2 rounded-lg btn-animated
+                    {% if request.path == '/' %}
+                        bg-purple-100 text-purple-700 font-bold
+                    {% else %}
+                        text-gray-700 hover:text-purple-700
+                    {% endif %}">
+                    🏠 Home
+                </a>
+            </li>
+
+            <!-- COURSES -->
+            <li>
+                <a href="/courses/"
+                   class="flex items-center gap-2 px-4 py-2 rounded-lg btn-animated
+                    {% if request.path|slice:':9' == '/courses' %}
+                        bg-purple-100 text-purple-700 font-bold
+                    {% else %}
+                        text-gray-700 hover:text-purple-700
+                    {% endif %}">
+                    📚 Courses
+                </a>
+            </li>
+
+            {% if user.is_authenticated %}
+
+            <!-- MY LEARNING -->
+            <li>
+                <a href="/student/enrolled/"
+                   class="flex items-center gap-2 px-4 py-2 rounded-lg btn-animated
+                    {% if request.path|slice:':18' == '/student/enrolled' %}
+                        bg-purple-100 text-purple-700 font-bold
+                    {% else %}
+                        text-gray-700 hover:text-purple-700
+                    {% endif %}">
+                    🧩 My Learning
+                </a>
+            </li>
+
+            <!-- DASHBOARD -->
+            <li>
+                {% if user.profile.role == "admin" %}
+                <a href="/admin-panel/dashboard/"
+                   class="flex items-center gap-2 px-4 py-2 rounded-lg btn-animated
+                    {% if request.path|slice:':23' == '/admin-panel/dashboard' %}
+                        bg-purple-100 text-purple-700 font-bold
+                    {% else %}
+                        text-gray-700 hover:text-purple-700
+                    {% endif %}">
+                    ✨ Dashboard
+                </a>
+                {% else %}
+                <a href="/student/dashboard/"
+                   class="flex items-center gap-2 px-4 py-2 rounded-lg btn-animated
+                    {% if request.path|slice:':18' == '/student/dashboard' %}
+                        bg-purple-100 text-purple-700 font-bold
+                    {% else %}
+                        text-gray-700 hover:text-purple-700
+                    {% endif %}">
+                    ✨ Dashboard
+                </a>
+                {% endif %}
+            </li>
+            {% endif %}
+        </ul>
+
+        <!-- RIGHT MENU -->
+        <div class="flex items-center gap-4">
+
+            {% if user.is_authenticated %}
+                <span class="font-medium text-gray-700 hidden md:block animate-fade">
+                    {{ user.username }}
+                </span>
+
+                <a href="/logout/"
+                   class="px-5 py-2 bg-red-500 text-white rounded-xl shadow btn-animated hover:bg-red-600 font-semibold">
+                    Logout
+                </a>
+
+            {% else %}
+                <a href="/login/"
+                   class="text-gray-700 hover:text-purple-700 font-medium btn-animated">
+                    Sign In
+                </a>
+
+                <a href="/register/"
+                   class="px-5 py-2 bg-purple-600 text-white rounded-xl shadow btn-animated hover:bg-purple-700 font-semibold">
+                    Get Started
+                </a>
+            {% endif %}
+
+        </div>
+    </nav>
+</header>
+
+<!-- SPACING BELOW FIXED NAV -->
+<div class="pt-24"></div>
+
+<!-- TOAST NOTIFICATION -->
+{% if messages %}
+<div class="fixed top-24 right-6 space-y-3 z-50">
+    {% for message in messages %}
+        <div class="toast px-4 py-3 rounded-lg shadow-lg border
+            {% if message.tags == 'success' %}
+                bg-green-100 text-green-700 border-green-300
+            {% elif message.tags == 'error' %}
+                bg-red-100 text-red-700 border-red-300
+            {% else %}
+                bg-gray-100 text-gray-700 border-gray-300
+            {% endif %}
+        ">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- MAIN CONTENT -->
+<main class="fade-in">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<script>
+    window.addEventListener("load", () => {
+        document.body.classList.add("loaded");
+    });
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

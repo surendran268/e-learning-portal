@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Start Learning - {{ course.title }}{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-6 mt-14 mb-20 grid grid-cols-1 lg:grid-cols-3 gap-10 animate-fadeIn">
+
+    <!-- LEFT SIDE -->
+    <div class="lg:col-span-2">
+
+        <h2 class="text-4xl font-extrabold text-purple-700 animate-slideUp">
+            {{ course.title }}
+        </h2>
+
+        <p class="text-gray-600 mt-2 text-lg">
+            Your progress:
+            <span class="font-semibold text-purple-700">{{ progress }}%</span>
+        </p>
+
+        <div class="w-full bg-gray-200 h-3 rounded-full mt-3">
+            <div class="bg-purple-600 h-3 rounded-full"
+                 style="width: {{ progress }}%">
+            </div>
+        </div>
+
+        <!-- LESSONS -->
+        <h3 class="text-2xl font-bold mt-12 text-gray-900">Lessons</h3>
+
+        <div class="mt-4 space-y-4">
+            {% for lesson in lessons %}
+            <div class="p-4 bg-purple-50 rounded-xl border shadow-sm
+                        hover:bg-purple-100 transition">
+
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h4 class="font-semibold text-purple-700 text-lg">
+                            📘 {{ lesson.title }}
+                        </h4>
+                    </div>
+
+                    {% if lesson.is_completed %}
+                        <span class="text-green-600 font-semibold">✔ Completed</span>
+                    {% else %}
+                        <a href="{% url 'view_lesson' course.id lesson.id %}"
+                           class="px-4 py-2 bg-purple-600 text-white rounded-lg text-sm
+                                  hover:bg-purple-700 transition">
+                            View Lesson
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+                <p class="text-gray-500">No lessons added yet.</p>
+            {% endfor %}
+        </div>
+
+        <!-- QUIZ -->
+        <h3 class="text-2xl font-bold mt-12 text-gray-900">Quiz</h3>
+
+        <div class="mt-4 p-5 bg-gray-50 rounded-xl border shadow">
+
+            {% if quiz %}
+                {% if lessons_completed == lessons_total and lessons_total > 0 %}
+                    <a href="{% url 'take_quiz' quiz.id %}"
+                       class="px-6 py-3 bg-purple-600 text-white rounded-xl
+                              hover:bg-purple-700 transition">
+                        📝 Take Quiz
+                    </a>
+                {% else %}
+                    <p class="text-gray-500">
+                        Complete all lessons to unlock the quiz.
+                    </p>
+                {% endif %}
+            {% else %}
+                <p class="text-gray-400">
+                    Quiz not added yet by admin.
+                </p>
+            {% endif %}
+
+            {% if quiz_passed %}
+            <div class="mt-5">
+                <a href="{% url 'certificate' course.id %}"
+                   class="px-6 py-3 bg-green-600 text-white rounded-xl
+                          hover:bg-green-700 transition">
+                    🎉 Download Certificate
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- AI TUTOR -->
+    <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl shadow-lg border p-5 sticky top-24">
+
+            <h3 class="text-2xl font-bold mb-4 text-purple-700">
+                AI Tutor 🤖
+            </h3>
+
+            <div id="chat-box"
+                 class="h-96 overflow-y-auto p-4 bg-gray-50 rounded-xl border space-y-3">
+            </div>
+
+            <form id="chat-form" class="mt-4 flex gap-2">
+                <input type="text" id="chat-input"
+                       placeholder="Ask your tutor..."
+                       class="flex-1 px-4 py-2 border rounded-xl">
+
+                <button type="submit"
+                        class="px-4 py-2 bg-purple-600 text-white rounded-xl">
+                    Send
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<!-- AI TUTOR JS -->
+<script>
+document.getElementById("chat-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const input = document.getElementById("chat-input");
+    const box = document.getElementById("chat-box");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    box.innerHTML += `
+        <div class="text-right">
+            <span class="inline-block bg-purple-600 text-white px-4 py-2 rounded-xl">
+                ${msg}
+            </span>
+        </div>
+    `;
+
+    input.value = "";
+    box.scrollTop = box.scrollHeight;
+
+    fetch("/chatbot/api/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": document.cookie.split("csrftoken=")[1]
+        },
+        body: JSON.stringify({
+            message: msg,
+            course_id: "{{ course.id }}"
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        box.innerHTML += `
+            <div class="text-left">
+                <span class="inline-block bg-gray-200 px-4 py-2 rounded-xl">
+                    ${data.reply}
+                </span>
+            </div>
+        `;
+        box.scrollTop = box.scrollHeight;
+    });
+});
+</script>
+
+{% endblock %}

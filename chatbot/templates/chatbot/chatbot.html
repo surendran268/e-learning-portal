@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}AI Tutor{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-6 mt-10">
+    <h2 class="text-3xl font-bold mb-5">AI Tutor</h2>
+
+    <div id="chatBox" class="bg-gray-100 p-4 rounded-xl h-96 overflow-y-auto shadow"></div>
+
+    <div class="mt-4 flex gap-3">
+        <input id="userMessage"
+               type="text"
+               class="flex-1 px-4 py-2 border rounded-xl"
+               placeholder="Ask something...">
+
+        <button onclick="sendMessage()"
+                class="px-6 py-2 bg-teal-600 text-white rounded-xl">
+            Send
+        </button>
+    </div>
+</div>
+
+<script src="{% static 'chatbot/chatbot.js' %}"></script>
+
+{% endblock %}
