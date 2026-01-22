@@ -32,7 +32,7 @@
                     {{ forloop.counter }}. {{ question.question_text }}
                 </h3>
 
-                <!-- OPTIONS -->
+                <!-- OPTION 1 -->
                 <label class="flex items-center gap-3 mt-2 cursor-pointer">
                     <input type="radio"
                            name="question_{{ question.id }}"
@@ -42,6 +42,7 @@
                     <span class="text-gray-700">{{ question.option1 }}</span>
                 </label>
 
+                <!-- OPTION 2 -->
                 <label class="flex items-center gap-3 mt-2 cursor-pointer">
                     <input type="radio"
                            name="question_{{ question.id }}"
@@ -50,6 +51,7 @@
                     <span class="text-gray-700">{{ question.option2 }}</span>
                 </label>
 
+                <!-- OPTION 3 -->
                 <label class="flex items-center gap-3 mt-2 cursor-pointer">
                     <input type="radio"
                            name="question_{{ question.id }}"
@@ -58,6 +60,7 @@
                     <span class="text-gray-700">{{ question.option3 }}</span>
                 </label>
 
+                <!-- OPTION 4 -->
                 <label class="flex items-center gap-3 mt-2 cursor-pointer">
                     <input type="radio"
                            name="question_{{ question.id }}"
@@ -82,7 +85,10 @@
 
 <!-- Animations -->
 <style>
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
 @keyframes slideUp {
     from { transform: translateY(25px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }

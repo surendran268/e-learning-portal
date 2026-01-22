@@ -143,6 +143,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 import os
 
-HUGGINGFACE_API_KEY = os.getenv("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")
+HF_API_KEY = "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"
 
 

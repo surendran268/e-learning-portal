@@ -181,7 +181,7 @@ def certificate(request, course_id):
 
     quiz_result = QuizResult.objects.filter(
         user=request.user, course=course, passed=True
-    ).first()
+    ).exists()
 
     if not quiz_result:
         return HttpResponse(

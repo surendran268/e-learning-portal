@@ -5,7 +5,9 @@
 <div class="container mx-auto px-6 mt-14 animate-fadeIn">
 
     <h2 class="text-4xl font-bold text-purple-700">Admin Dashboard ✨</h2>
-    <p class="text-gray-600 mt-2">Manage courses, students, materials, and quizzes.</p>
+    <p class="text-gray-600 mt-2">
+        Manage courses, lessons, quizzes, pass marks, and certificates.
+    </p>
 
     <!-- GRID CARDS -->
     <div class="grid md:grid-cols-4 gap-8 mt-12">
@@ -40,8 +42,24 @@
                     animate-slideUp delay-400">
             <p class="text-gray-500">Total Quizzes</p>
             <h3 class="text-4xl font-bold text-purple-600 mt-3">{{ total_quizzes }}</h3>
+
+            <!-- Pass Mark Hint -->
+            <p class="mt-2 text-sm text-green-600 font-semibold">
+                ✔ Pass mark required to unlock certificate
+            </p>
         </div>
 
+    </div>
+
+    <!-- FLOW REMINDER -->
+    <div class="mt-14 bg-purple-50 border border-purple-200 rounded-2xl p-6 shadow animate-slideUp">
+        <h3 class="text-xl font-bold text-purple-700 mb-2">
+            📌 Learning Flow
+        </h3>
+        <p class="text-gray-700 leading-relaxed">
+            Course ➜ Lessons ➜ Quiz ➜ <span class="font-semibold text-purple-700">Pass Mark</span>
+            ➜ Certificate Download
+        </p>
     </div>
 
     <!-- ACTION BUTTONS -->
@@ -57,14 +75,14 @@
             <span class="text-3xl">📘</span>
         </a>
 
-        <!-- Add Material -->
-        <a href="/admin-panel/add-material/"
+        <!-- Add Lesson -->
+        <a href="/admin-panel/add-lesson/"
            class="bg-purple-600 text-white p-6 rounded-2xl shadow-lg
                   hover:bg-purple-700 transform hover:scale-[1.04]
                   transition-all duration-300 flex justify-between items-center animate-slideUp delay-200">
 
-            <span class="text-xl font-bold">📄 Add Material</span>
-            <span class="text-3xl">📁</span>
+            <span class="text-xl font-bold">📚 Add Lesson</span>
+            <span class="text-3xl">🎥</span>
         </a>
 
         <!-- Add Quiz -->
@@ -73,7 +91,7 @@
                   hover:bg-purple-700 transform hover:scale-[1.04]
                   transition-all duration-300 flex justify-between items-center animate-slideUp delay-300">
 
-            <span class="text-xl font-bold">📝 Add Quiz</span>
+            <span class="text-xl font-bold">📝 Add Quiz (with Pass Mark)</span>
             <span class="text-3xl">📊</span>
         </a>
 

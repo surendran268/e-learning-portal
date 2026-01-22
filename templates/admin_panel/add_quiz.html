@@ -28,7 +28,7 @@
             <!-- Quiz Title -->
             <div class="animate-slideUp animation-delay-200">
                 <label class="font-semibold text-gray-700">Quiz Title</label>
-                <input type="text" name="title"
+                <input type="text" name="title" required
                        class="mt-2 w-full px-4 py-3 border rounded-xl
                               focus:ring-2 focus:ring-purple-500 transition">
             </div>
@@ -41,10 +41,21 @@
                                  focus:ring-2 focus:ring-purple-500 transition"></textarea>
             </div>
 
-            <!-- Marks -->
+            <!-- Total Marks -->
             <div class="animate-slideUp animation-delay-300">
-                <label class="font-semibold text-gray-700">Marks</label>
-                <input type="number" name="marks"
+                <label class="font-semibold text-gray-700">Total Marks</label>
+                <input type="number" name="marks" min="1" required
+                       class="mt-2 w-full px-4 py-3 border rounded-xl
+                              focus:ring-2 focus:ring-purple-500 transition">
+            </div>
+
+            <!-- ✅ Pass Mark (NEW) -->
+            <div class="animate-slideUp animation-delay-325">
+                <label class="font-semibold text-gray-700">
+                    Pass Mark
+                    <span class="text-sm text-gray-500">(Minimum marks to pass)</span>
+                </label>
+                <input type="number" name="pass_mark" min="1" required
                        class="mt-2 w-full px-4 py-3 border rounded-xl
                               focus:ring-2 focus:ring-purple-500 transition">
             </div>
@@ -54,7 +65,7 @@
                 class="w-full bg-purple-600 text-white py-3 rounded-xl font-semibold
                        hover:bg-purple-700 hover:scale-[1.03] active:scale-[0.97] transition-all
                        animate-slideUp animation-delay-350">
-                Add Quiz
+                ➕ Add Quiz
             </button>
 
         </form>
@@ -103,6 +114,7 @@
 .animation-delay-200 { animation-delay: .2s; }
 .animation-delay-250 { animation-delay: .25s; }
 .animation-delay-300 { animation-delay: .3s; }
+.animation-delay-325 { animation-delay: .325s; }
 .animation-delay-350 { animation-delay: .35s; }
 
 .animate-toastSlide { animation: toastSlide 4.5s ease-in-out; }

@@ -11,13 +11,21 @@ class Quiz(models.Model):
     )
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
-    marks = models.IntegerField(default=0)  # Total marks for the quiz
+    marks = models.IntegerField(default=0)
+    pass_mark = models.IntegerField(default=50)
 
     def __str__(self):
         return f"{self.title} ({self.course.title})"
 
 
 class Question(models.Model):
+    ANSWER_CHOICES = [
+        ("option1", "Option 1"),
+        ("option2", "Option 2"),
+        ("option3", "Option 3"),
+        ("option4", "Option 4"),
+    ]
+
     quiz = models.ForeignKey(
         Quiz,
         on_delete=models.CASCADE,
@@ -33,11 +41,11 @@ class Question(models.Model):
 
     correct_answer = models.CharField(
         max_length=10,
-        help_text="Enter option number (1, 2, 3 or 4)"
+        choices=ANSWER_CHOICES
     )
 
     def __str__(self):
-        return f"Question for {self.quiz.title}"
+        return f"{self.quiz.title} - {self.question_text[:50]}"
 
 
 class QuizResult(models.Model):
@@ -65,4 +73,4 @@ class QuizResult(models.Model):
         unique_together = ('user', 'quiz')
 
     def __str__(self):
-        return f"{self.user.username} - {self.quiz.title} Result"
+        return f"{self.user.username} - {self.quiz.title} ({self.score}%)"

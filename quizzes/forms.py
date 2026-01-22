@@ -8,7 +8,7 @@ from .models import Quiz, Question
 class QuizForm(forms.ModelForm):
     class Meta:
         model = Quiz
-        fields = ['course', 'title', 'description', 'marks']
+        fields = ['course', 'title', 'description', 'marks', 'pass_mark']
 
         widgets = {
             'course': forms.Select(attrs={
